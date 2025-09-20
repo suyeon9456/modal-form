@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./lib/schema";
 import Button from "./components/Button";
+import type { OverlayOptions } from "./lib/overlay";
 
 interface FormData {
   name: string;
@@ -9,11 +10,11 @@ interface FormData {
   message: string;
 }
 
-interface FormProps {
-  onClose?: () => void;
+interface Props {
+  onClose?: OverlayOptions<FormData>["close"];
 }
 
-export default function Form({ onClose }: FormProps) {
+export default function Form({ onClose }: Props) {
   const {
     register,
     handleSubmit,
@@ -23,14 +24,14 @@ export default function Form({ onClose }: FormProps) {
     mode: "onSubmit",
   });
 
-  const onSubmit = (data: FormData) => {
+  const submit = (data: FormData) => {
     console.log("폼 데이터:", data);
-    onClose?.();
     alert("폼 제출 완료");
+    onClose?.(data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form onSubmit={handleSubmit(submit)} noValidate>
       <div style={{ marginBottom: "16px" }}>
         <label
           htmlFor="name"
@@ -164,7 +165,7 @@ export default function Form({ onClose }: FormProps) {
       >
         <Button
           type="button"
-          onClick={onClose}
+          onClick={() => onClose?.(null)}
           style={{
             backgroundColor: "#6c757d",
             color: "white",

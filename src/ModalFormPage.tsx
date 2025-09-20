@@ -4,14 +4,15 @@ import Button from "./components/Button";
 import Form from "./Form";
 
 export default function ModalFormPage() {
-  const handleOpenModal = () => {
-    overlay.open(({ isOpen, close }) => {
+  const handleOpenModal = async () => {
+    const result = await overlay.open(({ isOpen, close }) => {
       return (
-        <Modal isOpen={isOpen} onClose={close} title="모달 폼">
-          <Form />
+        <Modal isOpen={isOpen} onClose={() => close(null)} title="모달 폼">
+          <Form onClose={close} />
         </Modal>
       );
     });
+    console.log("제출 완료!:", result);
   };
 
   return (
